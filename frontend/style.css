@@ -81,8 +81,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
-  height: 64px;
+  padding: 0 22px;
+  height: 76px;
   background: repeating-linear-gradient(
     -45deg,
     #111722,
@@ -99,23 +99,23 @@ button {
 }
 
 .header-logo {
-  height: 36px;
+  height: 44px;
   width: auto;
   object-fit: contain;
   display: block;
-  margin-right: 14px;
+  margin-right: 16px;
 }
 
 .header-divider {
   width: 1px;
-  height: 30px;
+  height: 36px;
   background: var(--border2);
-  margin-right: 14px;
+  margin-right: 16px;
 }
 
 .header-titles h1 {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -128,9 +128,9 @@ button {
 }
 
 .header-titles p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .header-clock {
@@ -142,7 +142,7 @@ button {
 
 .clock-time {
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 42px;
   font-weight: 900;
   color: #FFFFFF;
   line-height: 1;
@@ -151,11 +151,11 @@ button {
 }
 
 .clock-date {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-dim);
   text-transform: capitalize;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 /* ── MAIN LAYOUT ───────────────────────────────────────────────────────────── */
@@ -822,29 +822,30 @@ button {
 /* ── AJUSTE PROPORCIONAL PARA ANDROID TV (960x540 CSS px / DPR 2.0) ────────── */
 @media (max-width: 1100px), (max-height: 650px) {
   .header {
-    height: 50px;
-    padding: 0 14px;
+    height: 64px;
+    padding: 0 16px;
   }
   .header-logo {
-    height: 28px;
-    margin-right: 10px;
+    height: 36px;
+    margin-right: 12px;
   }
   .header-divider {
-    height: 22px;
-    margin-right: 10px;
+    height: 28px;
+    margin-right: 12px;
   }
   .header-titles h1 {
-    font-size: 14px;
+    font-size: 17px;
   }
   .header-titles p {
-    font-size: 9px;
-    margin-top: 1px;
+    font-size: 10px;
+    margin-top: 2px;
   }
   .clock-time {
-    font-size: 28px;
+    font-size: 34px;
   }
   .clock-date {
-    font-size: 10px;
+    font-size: 11px;
+    margin-top: 2px;
   }
 
   .main {

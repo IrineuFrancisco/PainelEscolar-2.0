@@ -92,7 +92,7 @@ chown -R www-data:www-data /var/www/painel-escola && chmod 600 /var/www/painel-e
 ### 5. Criar o Comando `atualizar-painel`
 
 ```bash
-printf '#!/usr/bin/env bash\nset -euo pipefail\nAPP_DIR="/var/www/painel-escola"\ncd "$APP_DIR"\ngit config --global --add safe.directory "$APP_DIR"\ngit fetch origin main\ngit reset --hard origin/main\n"$APP_DIR/venv/bin/pip" install -q -r "$APP_DIR/requirements.txt"\nchown -R www-data:www-data "$APP_DIR"\nchmod 600 "$APP_DIR/.env"\nsystemctl restart painel-escolar\nsleep 2\nsystemctl --no-pager -l status painel-escolar | head -n 12\n' > /usr/local/bin/atualizar-painel && chmod +x /usr/local/bin/atualizar-painel
+printf '#!/usr/bin/env bash\nset -euo pipefail\nAPP_DIR="/var/www/painel-escola"\ncd "$APP_DIR"\ngit config --global --add safe.directory "$APP_DIR"\ngit fetch origin main\ngit reset --hard origin/main\n"$APP_DIR/venv/bin/pip" install -q -r "$APP_DIR/requirements.txt"\nchown -R www-data:www-data "$APP_DIR"\nchmod 600 "$APP_DIR/.env"\nsystemctl restart painel-escolar\nsleep 2\nsystemctl --no-pager -l status painel-escolar | head -n 12\n' > /usr/bin/atualizar-painel && chmod +x /usr/bin/atualizar-painel
 ```
 
 ---
