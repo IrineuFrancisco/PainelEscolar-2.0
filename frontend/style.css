@@ -1,4 +1,4 @@
-/* Tema Escuro Institucional SENAI-SP — 100% Compatível com Android TV (sem flex gap / inset) */
+/* Tema Escuro Institucional SENAI-SP — Otimizado para Android TV (960x540 / 720p / 1080p) */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -20,7 +20,6 @@
   --text-dim:      #CBD5E1;
   --text-muted:    #94A3B8;
   --green:         #10B981;
-  --yellow:        #F59E0B;
 
   --font-display: 'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-body:    'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -28,7 +27,7 @@
 
   --r-sm: 6px;
   --r-md: 10px;
-  --r-lg: 14px;
+  --r-lg: 12px;
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
@@ -52,13 +51,13 @@ button {
   cursor: pointer;
 }
 
-::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar       { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
 
 /* ── KEYFRAMES ─────────────────────────────────────────────────────────────── */
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); } 50% { opacity: 0.9; transform: translateX(-50%) scale(1.03); } }
@@ -74,68 +73,7 @@ button {
   background: var(--bg);
 }
 
-/* ── TOP INSTITUTIONAL STRIP ───────────────────────────────────────────────── */
-.top-strip {
-  flex-shrink: 0;
-  height: 26px;
-  background: var(--dark);
-  color: #E2E8F0;
-  border-bottom: 1px solid #1A2232;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-
-.top-strip-left {
-  display: flex;
-  align-items: center;
-}
-
-.top-strip-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 2px;
-  display: inline-block;
-  margin-right: 8px;
-}
-
-.top-strip-brand {
-  color: #FFFFFF;
-  font-weight: 800;
-  margin-right: 8px;
-}
-
-.top-strip-sep {
-  color: rgba(255, 255, 255, 0.25);
-  margin-right: 8px;
-}
-
-.top-strip-sub {
-  color: #94A3B8;
-  font-weight: 500;
-}
-
-.top-strip-right {
-  display: flex;
-  align-items: center;
-}
-
-.top-strip-pill {
-  background: rgba(16, 185, 129, 0.14);
-  color: #34D399;
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-/* ── HEADER ────────────────────────────────────────────────────────────────── */
+/* ── HEADER ÚNICO ──────────────────────────────────────────────────────────── */
 .header {
   position: relative;
   z-index: 30;
@@ -143,14 +81,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
-  height: 68px;
+  padding: 0 20px;
+  height: 64px;
   background: repeating-linear-gradient(
     -45deg,
-    #131924,
-    #131924 14px,
-    #161D2A 14px,
-    #161D2A 28px
+    #111722,
+    #111722 14px,
+    #151C29 14px,
+    #151C29 28px
   );
   border-bottom: 2px solid var(--accent);
 }
@@ -161,25 +99,25 @@ button {
 }
 
 .header-logo {
-  height: 38px;
+  height: 36px;
   width: auto;
   object-fit: contain;
   display: block;
-  margin-right: 16px;
+  margin-right: 14px;
 }
 
 .header-divider {
   width: 1px;
-  height: 32px;
+  height: 30px;
   background: var(--border2);
-  margin-right: 16px;
+  margin-right: 14px;
 }
 
 .header-titles h1 {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--text);
   line-height: 1.15;
@@ -204,7 +142,7 @@ button {
 
 .clock-time {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 900;
   color: #FFFFFF;
   line-height: 1;
@@ -232,9 +170,9 @@ button {
 }
 
 .col-horarios {
-  flex: 0 0 235px;
-  max-width: 250px;
-  min-width: 210px;
+  flex: 0 0 225px;
+  max-width: 240px;
+  min-width: 185px;
   margin-right: 14px;
   overflow: hidden;
   display: flex;
@@ -249,7 +187,7 @@ button {
   min-width: 0;
 }
 
-/* ── HORARIOS (compacto para caber os 5 horários em TVs 720p sem corte) ────── */
+/* ── HORARIOS ──────────────────────────────────────────────────────────────── */
 .horarios-wrap {
   display: flex;
   flex-direction: column;
@@ -261,9 +199,9 @@ button {
   flex-shrink: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
+  border-top: 3px solid var(--accent);
   border-radius: var(--r-lg);
-  padding: 10px 14px;
+  padding: 10px 12px;
   margin-bottom: 10px;
   box-shadow: var(--shadow-sm);
 }
@@ -272,7 +210,7 @@ button {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--accent-bright);
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -284,9 +222,9 @@ button {
 }
 
 .proximo-icone {
-  font-size: 22px;
-  width: 38px;
-  height: 38px;
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--r-md);
   background: var(--accent-soft);
   display: flex;
@@ -306,7 +244,7 @@ button {
 }
 
 .proximo-nome {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-dim);
   line-height: 1.2;
@@ -318,13 +256,13 @@ button {
   min-height: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--border2);
+  border-top: 3px solid var(--border2);
   border-radius: var(--r-lg);
   padding: 10px 12px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .timeline-card-title {
@@ -334,8 +272,8 @@ button {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 8px;
-  padding-bottom: 6px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -351,7 +289,6 @@ button {
   display: flex;
   align-items: center;
   padding: 5px 8px;
-  margin-bottom: 2px;
   position: relative;
   border-radius: var(--r-sm);
   border: 1px solid transparent;
@@ -359,7 +296,7 @@ button {
 
 .timeline-item.proximo {
   background: var(--accent-soft);
-  border-color: rgba(227, 6, 19, 0.4);
+  border-color: rgba(227, 6, 19, 0.45);
 }
 
 .timeline-line-wrap {
@@ -367,13 +304,13 @@ button {
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
-  width: 14px;
-  margin-right: 10px;
+  width: 12px;
+  margin-right: 9px;
 }
 
 .timeline-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   border: 2px solid var(--border2);
   background: var(--bg);
@@ -430,14 +367,14 @@ button {
 }
 
 .timeline-check {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--green);
   margin-left: 6px;
   flex-shrink: 0;
 }
 
-/* ── NOTICIAS & AVISOS (LARGURA TOTAL, SEM BARRA LATERAL DIREITA) ──────────── */
+/* ── NOTICIAS & AVISOS (PALCO AMPLO SEM BARRA LATERAL DIREITA) ─────────────── */
 .noticias-wrap {
   flex: 1;
   display: flex;
@@ -454,8 +391,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  height: 46px;
+  padding: 0 14px;
+  height: 42px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
@@ -469,39 +406,22 @@ button {
 
 .noticias-bar-accent {
   width: 4px;
-  height: 16px;
+  height: 15px;
   background: var(--accent);
   border-radius: 2px;
   display: inline-block;
   flex-shrink: 0;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 
 .noticias-header-title {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text);
   white-space: nowrap;
-}
-
-.noticias-powered {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  color: var(--text-muted);
-  background: var(--bg);
-  padding: 2px 7px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  margin-left: 10px;
-  white-space: nowrap;
-}
-
-@media (max-width: 1180px) {
-  .noticias-powered { display: none; }
 }
 
 .feed-tabs {
@@ -511,12 +431,11 @@ button {
 }
 
 .feed-tab {
-  padding: 5px 11px;
+  padding: 4px 10px;
   margin-left: 6px;
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.02em;
   white-space: nowrap;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
@@ -542,9 +461,9 @@ button {
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 .noticias-erro {
@@ -553,16 +472,15 @@ button {
 }
 
 .spinner {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 3px solid var(--border);
   border-top-color: var(--accent);
   animation: spin 0.7s linear infinite;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-/* Área principal do destaque ocupa 100% da largura */
 .noticias-corpo {
   flex: 1;
   display: flex;
@@ -576,7 +494,7 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 12px 16px 10px;
+  padding: 10px 12px 8px;
   overflow: hidden;
   min-height: 0;
 }
@@ -590,7 +508,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 22px 26px;
+  padding: 20px 24px;
   overflow: hidden;
   position: relative;
   min-height: 0;
@@ -600,7 +518,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   position: relative;
   z-index: 4;
 }
@@ -612,7 +530,7 @@ button {
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: var(--r-sm);
@@ -623,29 +541,27 @@ button {
   font-size: 11px;
   font-weight: 600;
   color: var(--text-dim);
-  background: rgba(11, 15, 23, 0.8);
+  background: rgba(11, 15, 23, 0.82);
   border: 1px solid var(--border);
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: var(--r-sm);
   margin-left: 8px;
 }
 
 .card-titulo {
   font-family: var(--font-display);
-  font-size: 24px;
-  font-size: clamp(20px, 3vh, 34px);
+  font-size: 22px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   color: #FFFFFF;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   animation: fadeUp 0.35s ease both;
   position: relative;
   z-index: 4;
 }
 
 .card-desc {
-  font-size: 15px;
-  font-size: clamp(14px, 2vh, 20px);
+  font-size: 14px;
   color: #E2E8F0;
   line-height: 1.45;
   margin: 0;
@@ -663,13 +579,13 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 10px;
+  padding-top: 8px;
 }
 
 .destaque-dot {
-  width: 8px;
-  height: 8px;
-  margin: 0 4px;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px;
   border-radius: 4px;
   border: none;
   background: var(--border2);
@@ -680,15 +596,15 @@ button {
 
 .destaque-dot.ativo {
   background: var(--accent);
-  width: 26px;
+  width: 24px;
 }
 
-/* ── MODO AVISO / CARDÁPIO (ESCURO DE ALTO CONTRASTE PARA TV) ──────────────── */
+/* ── MODO AVISO / CARDÁPIO (ALTO CONTRASTE) ────────────────────────────────── */
 .card-destaque.aviso-mode {
   background: linear-gradient(160deg, #1A2336 0%, #121826 100%);
   border: 1px solid var(--border2);
-  border-top: 6px solid var(--aviso-cor, var(--accent));
-  padding: 24px 30px;
+  border-top: 5px solid var(--aviso-cor, var(--accent));
+  padding: 22px 28px;
   justify-content: flex-start;
   align-items: flex-start;
   text-align: left;
@@ -696,41 +612,39 @@ button {
 
 .card-destaque.aviso-mode .card-destaque-top {
   position: absolute;
-  top: 20px;
-  right: 24px;
+  top: 16px;
+  right: 20px;
   left: auto;
   margin: 0;
 }
 
 .aviso-icone-wrap {
   background: rgba(255, 255, 255, 0.07);
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .card-destaque.aviso-mode .aviso-icone {
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1;
 }
 
 .card-destaque.aviso-mode .card-titulo {
-  font-size: 28px;
-  font-size: clamp(22px, 3.6vh, 36px);
+  font-size: 26px;
   font-weight: 900;
   color: #FFFFFF;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .card-destaque.aviso-mode .card-desc {
-  font-size: 22px;
-  font-size: clamp(18px, 3.6vh, 34px);
-  line-height: 1.45;
+  font-size: 21px;
+  line-height: 1.48;
   color: #F8FAFC;
   font-weight: 600;
   -webkit-line-clamp: unset;
@@ -748,11 +662,11 @@ button {
   font-weight: 900;
   font-size: 0.72em;
   letter-spacing: 0.08em;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: var(--r-sm);
 }
 
-/* ── MÍDIA EM DESTAQUE (top/right/bottom/left no lugar de inset: 0) ────────── */
+/* ── MÍDIA EM DESTAQUE ─────────────────────────────────────────────────────── */
 .card-destaque-media {
   display: none;
   position: absolute;
@@ -786,15 +700,15 @@ button {
   background: linear-gradient(
     to top,
     rgba(7, 10, 16, 0.96) 0%,
-    rgba(7, 10, 16, 0.80) 40%,
-    rgba(7, 10, 16, 0.18) 75%,
+    rgba(7, 10, 16, 0.80) 42%,
+    rgba(7, 10, 16, 0.16) 75%,
     transparent 100%
   );
 }
 
 .card-destaque.has-media {
   justify-content: flex-end !important;
-  padding: 20px 26px !important;
+  padding: 18px 22px !important;
   background: #090D14 !important;
   border-color: var(--border);
 }
@@ -809,18 +723,18 @@ button {
 
 .card-destaque.has-media .card-titulo {
   color: #FFFFFF;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .card-destaque.has-media .card-desc {
   color: #F1F5F9;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
 
 .card-destaque.has-media .card-destaque-top {
   position: absolute;
-  top: 14px;
-  right: 16px;
+  top: 12px;
+  right: 14px;
   left: auto;
   z-index: 4;
   margin: 0;
@@ -828,17 +742,24 @@ button {
 
 .card-destaque.has-media #destaque-aviso-icone-wrap {
   position: absolute;
-  top: 14px;
-  left: 16px;
+  top: 12px;
+  left: 14px;
   z-index: 4;
 }
 
-.destaque-banner-img,
+/* Fotos de notícias preenchem o card (sem barras laterais); banners de aviso mantêm contain para não cortar texto */
+.destaque-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  animation: fadeIn 0.35s ease;
+}
+
+.card-destaque.aviso-mode .destaque-banner-img,
 .destaque-banner-video {
   width: 100%;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
   border-radius: var(--r-lg);
   animation: fadeIn 0.35s ease;
@@ -857,7 +778,7 @@ button {
   position: relative;
   z-index: 30;
   flex-shrink: 0;
-  height: 28px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -878,16 +799,16 @@ button {
 /* ── ALERTA AUDIO ──────────────────────────────────────────────────────────── */
 .aviso-audio {
   position: fixed;
-  bottom: 42px;
+  bottom: 36px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--accent);
   color: #FFFFFF;
-  padding: 12px 28px;
+  padding: 10px 24px;
   border-radius: var(--r-md);
   box-shadow: 0 8px 24px rgba(227, 6, 19, 0.45);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
   z-index: 999;
   animation: pulse 1.8s infinite;
@@ -896,4 +817,145 @@ button {
 
 .aviso-audio.show {
   display: block;
+}
+
+/* ── AJUSTE PROPORCIONAL PARA ANDROID TV (960x540 CSS px / DPR 2.0) ────────── */
+@media (max-width: 1100px), (max-height: 650px) {
+  .header {
+    height: 50px;
+    padding: 0 14px;
+  }
+  .header-logo {
+    height: 28px;
+    margin-right: 10px;
+  }
+  .header-divider {
+    height: 22px;
+    margin-right: 10px;
+  }
+  .header-titles h1 {
+    font-size: 14px;
+  }
+  .header-titles p {
+    font-size: 9px;
+    margin-top: 1px;
+  }
+  .clock-time {
+    font-size: 28px;
+  }
+  .clock-date {
+    font-size: 10px;
+  }
+
+  .main {
+    padding: 8px 12px;
+  }
+  .col-horarios {
+    flex: 0 0 185px;
+    max-width: 195px;
+    min-width: 170px;
+    margin-right: 10px;
+  }
+  .proximo-box {
+    padding: 7px 10px;
+    margin-bottom: 8px;
+  }
+  .proximo-label {
+    font-size: 9px;
+    margin-bottom: 4px;
+  }
+  .proximo-icone {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    margin-right: 8px;
+  }
+  .proximo-hora {
+    font-size: 20px;
+  }
+  .proximo-nome {
+    font-size: 11px;
+  }
+
+  .timeline-card {
+    padding: 8px 10px;
+  }
+  .timeline-card-title {
+    font-size: 9px;
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+  .timeline-item {
+    padding: 3px 6px;
+  }
+  .timeline-dot {
+    width: 8px;
+    height: 8px;
+  }
+  .timeline-line-wrap {
+    margin-right: 7px;
+  }
+  .timeline-hora {
+    font-size: 13px;
+  }
+  .timeline-nome {
+    font-size: 11px;
+  }
+  .timeline-check {
+    font-size: 12px;
+  }
+
+  .noticias-header {
+    height: 36px;
+    padding: 0 10px;
+  }
+  .noticias-header-title {
+    font-size: 11px;
+  }
+  .feed-tab {
+    padding: 3px 8px;
+    margin-left: 4px;
+    font-size: 10px;
+  }
+
+  .destaque-col {
+    padding: 8px 10px 6px;
+  }
+  .card-destaque,
+  .card-destaque.has-media {
+    padding: 14px 18px !important;
+  }
+  .card-destaque.aviso-mode {
+    padding: 16px 20px !important;
+  }
+  .card-titulo {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  .card-desc {
+    font-size: 12px;
+  }
+  .aviso-icone-wrap {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 8px;
+  }
+  .card-destaque.aviso-mode .aviso-icone {
+    font-size: 18px;
+  }
+  .card-destaque.aviso-mode .card-titulo {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .card-destaque.aviso-mode .card-desc {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .destaque-dots {
+    padding-top: 6px;
+  }
+  .footer {
+    height: 20px;
+    font-size: 9px;
+  }
 }

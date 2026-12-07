@@ -1,275 +1,131 @@
-# Guia de Deploy via GitHub — Painel Escolar 2.0
+# Guia de Deploy via GitHub — Painel Escolar 2.0 (SENAI-SP)
 
-Este guia descreve a implantação e atualização do **Painel Escolar 2.0 (Python / FastAPI)** via **GitHub + Terminal** no container LXC **`103` (`painel-senai`)** hospedado no Proxmox (`10.187.226.79`).
+Documentação definitiva de implantação e atualização do **Painel Escolar 2.0 (Python / FastAPI)** no container LXC **`103` (`painel-senai`)** hospedado no Proxmox.
 
-> [!IMPORTANT]
-> O arquivo `.env` (com chaves do Supabase/APIs) e a pasta `venv/` estão protegidos no `.gitignore` e **nunca** sobem para o GitHub. O `.env` é criado uma única vez no servidor e permanece intacto a cada `git pull`.
+## Resumo da Infraestrutura
 
----
-
-## 1. Subir o Projeto para o GitHub (Windows — feito 1 vez)
-
-1. Crie um repositório **privado** no GitHub (ex.: `painel-escolar-2.0`), **sem** adicionar README ou `.gitignore` (já existem no projeto).
-2. No **PowerShell do Windows**, dentro da pasta do projeto, inicialize o Git e envie o código:
-
-```powershell
-cd "C:\Users\Instrutor\OneDrive - SESISENAISP - Corporativo\Área de Trabalho\painel-escolar 2.0"
-
-git init
-git branch -M main
-git add .
-git status
-```
-
-> [!CAUTION]
-> Antes do commit, confira na saída do `git status` que **`.env`** e **`venv/`** **NÃO** aparecem na lista.
-
-```powershell
-git commit -m "feat: painel escolar 2.0 (fastapi + tema escuro senai)"
-git remote add origin https://github.com/SEU_USUARIO/painel-escolar-2.0.git
-git push -u origin main
-```
+| Item | Valor |
+| --- | --- |
+| **Repositório GitHub** | `https://github.com/IrineuFrancisco/PainelEscolar-2.0.git` (via HTTPS) |
+| **Acesso Proxmox** | `ssh -p 9922 root@10.187.226.79` → `pct enter 103` |
+| **Container LXC** | `103` (`painel-senai`, IP interno `10.0.0.4`) |
+| **Diretório no Servidor** | `/var/www/painel-escola` |
+| **Porta Interna (FastAPI)** | `80` (com `www-data` + `CAP_NET_BIND_SERVICE`) |
+| **URL Externa (TVs / Rede)** | `http://10.187.226.125:8103` *(encaminha para `10.0.0.4:80`)* |
+| **Serviço Linux** | `painel-escolar.service` (`systemd`) |
 
 ---
 
-## 2. Acessar o Container `103` e Parar a Versão Antiga (Node.js)
+## Atualização Rápida do Dia a Dia (Já Implantado)
 
-No **PowerShell do Windows**, conecte ao Proxmox e entre no container `103`:
+1. **No Windows (PowerShell)**, dentro da pasta do projeto:
+   ```powershell
+   git add .
+   git commit -m "fix: descricao da alteracao"
+   git push
+   ```
+
+2. **No container `103`** (`ssh -p 9922 root@10.187.226.79` → `pct enter 103`):
+   ```bash
+   atualizar-painel
+   ```
+
+3. **Na Android TV / Navegador:** recarregue `http://10.187.226.125:8103`.
+
+> [!NOTE]
+> O `.env` do servidor **não** está no Git (`.gitignore`) e nunca é sobrescrito pelo `atualizar-painel`.
+
+---
+
+## Instalação Completa do Zero (Referência)
+
+> [!TIP]
+> Todos os comandos abaixo usam `printf` em vez de `cat <<'EOF'` para evitar travamentos ao colar do Windows no terminal `pct enter 103`.
+
+### 1. Acessar o Container `103` e Preparar o Ambiente
 
 ```powershell
 ssh -p 9922 root@10.187.226.79
 ```
 
-No Proxmox (`root@ss283ehyper1`):
-
 ```bash
 pct enter 103
 ```
 
-*(Ou, se o SSH direto estiver configurado: `ssh -p 2204 root@10.187.226.120` / `ssh painel-senai`.)*
-
-Dentro de `root@painel-senai`, identifique e pare o serviço antigo que ocupa a porta `3001`:
+Instalar dependências do sistema (caso ainda não estejam presentes):
 
 ```bash
-ss -tulpn | grep 3001
-systemctl list-units --type=service | grep -i painel
-pm2 list 2>/dev/null
+apt update && apt install -y git python3 python3-venv python3-pip
 ```
 
-Pare o serviço encontrado e faça backup da pasta antiga:
+### 2. Clonar o Repositório via HTTPS
+
+*(A rede corporativa bloqueia SSH de saída para `github.com`, portanto o clone é feito via HTTPS.)*
 
 ```bash
-# Se estiver no PM2:
-pm2 stop all && pm2 delete all && pm2 save
-
-# Se estiver no systemd (troque pelo nome real do serviço):
-# systemctl disable --now painel-escola
-
-mv /var/www/painel-escola /var/www/painel-escola-backup-$(date +%Y%m%d)
+cd /var/www
+git clone https://github.com/IrineuFrancisco/PainelEscolar-2.0.git /var/www/painel-escola
 ```
 
-Instale os pacotes necessários no container:
+*(Se o repositório for tornado privado, use um Fine-grained Personal Access Token somente leitura na URL: `https://SEU_TOKEN@github.com/IrineuFrancisco/PainelEscolar-2.0.git`.)*
+
+### 3. Criar o `.env` de Produção (Porta `80`) e o `venv`
 
 ```bash
-apt update
-apt install -y git python3 python3-venv python3-pip
+cd /var/www/painel-escola && printf "PORT=80\nDEV_RELOAD=false\nSUPABASE_URL=https://qfnibnhjdnczxoublxif.supabase.co\nSUPABASE_KEY=SUA_CHAVE_SUPABASE\nSSL_VERIFY=true\nRSS_ALLOWED_DOMAINS=tecnoblog.net,rss.tecmundo.com.br,olhardigital.com.br,canaltech.com.br\n" > .env && chmod 600 .env && python3 -m venv venv && ./venv/bin/pip install --upgrade pip && ./venv/bin/pip install -r requirements.txt
 ```
 
----
+> [!WARNING]
+> Sempre que editar o `.env` como `root` (especialmente com `sed -i`), devolva a posse ao usuário `www-data`, senão o serviço não conseguirá ler o arquivo:
+> ```bash
+> chown www-data:www-data /var/www/painel-escola/.env && chmod 600 /var/www/painel-escola/.env
+> ```
 
-## 3. Autorizar o Container no GitHub (Somente Leitura)
+### 4. Criar e Ativar o Serviço `systemd` (`painel-escolar.service`)
 
-### Opção A — Deploy Key SSH (Recomendado para repositório privado)
-
-1. No container `103`, gere uma chave SSH exclusiva para o deploy:
-   ```bash
-   ssh-keygen -t ed25519 -C "lxc103-painel-senai" -f /root/.ssh/github_painel -N ""
-   cat /root/.ssh/github_painel.pub
-   ```
-2. Copie a linha exibida e, no GitHub, vá em:
-   **Repositório → Settings → Deploy keys → Add deploy key**
-   - Title: `LXC 103 - painel-senai`
-   - Key: cole a chave pública
-   - **Deixe desmarcada** a opção *Allow write access* (somente leitura).
-3. Configure o `/root/.ssh/config` no container (já usando a porta `443` para evitar bloqueio de firewall na porta 22):
-   ```bash
-   cat <<'EOF' >> /root/.ssh/config
-   Host github.com
-       HostName ssh.github.com
-       Port 443
-       User git
-       IdentityFile /root/.ssh/github_painel
-       IdentitiesOnly yes
-   EOF
-   chmod 600 /root/.ssh/config
-   ssh -T git@github.com
-   ```
-   *(Deve responder `Hi SEU_USUARIO/painel-escolar-2.0! You've successfully authenticated...`.)*
-
-### Opção B — HTTPS com Personal Access Token (Alternativa)
-
-Se preferir HTTPS, gere um **Fine-grained Personal Access Token** (permissão `Contents: Read-only` apenas no repositório) e use no clone:
-`git clone https://SEU_TOKEN@github.com/SEU_USUARIO/painel-escolar-2.0.git /var/www/painel-escola`
-
----
-
-## 4. Clonar, Configurar `.env` e Instalar o `venv`
-
-No container `103`:
+Usa `User=www-data` com `AmbientCapabilities=CAP_NET_BIND_SERVICE` para escutar a porta `80` sem precisar rodar como `root`:
 
 ```bash
-git clone git@github.com:SEU_USUARIO/painel-escolar-2.0.git /var/www/painel-escola
-cd /var/www/painel-escola
-
-# Criar .env a partir do exemplo
-cp .env.example .env
-nano .env
+chown -R www-data:www-data /var/www/painel-escola && chmod 600 /var/www/painel-escola/.env && printf "[Unit]\nDescription=Painel Escolar 2.0 (SENAI-SP)\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nUser=www-data\nGroup=www-data\nAmbientCapabilities=CAP_NET_BIND_SERVICE\nWorkingDirectory=/var/www/painel-escola\nEnvironment=PYTHONUNBUFFERED=1\nExecStart=/var/www/painel-escola/venv/bin/python /var/www/painel-escola/backend/main.py\nRestart=always\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target\n" > /etc/systemd/system/painel-escolar.service && systemctl daemon-reload && systemctl enable --now painel-escolar
 ```
 
-Preencha no `.env` do servidor:
-
-```env
-PORT=3001
-DEV_RELOAD=false
-SUPABASE_URL=https://qfnibnhjdnczxoublxif.supabase.co
-SUPABASE_KEY=SUA_CHAVE_SUPABASE
-SSL_VERIFY=true
-RSS_ALLOWED_DOMAINS=tecnoblog.net,rss.tecmundo.com.br,olhardigital.com.br,canaltech.com.br
-```
-
-> [!NOTE]
-> Se o servidor Linux estiver atrás de um proxy corporativo com inspeção SSL que cause erro de certificado, altere `SSL_VERIFY=false` (ou informe `SSL_CA_BUNDLE=/caminho/do/certificado.pem`).
-
-Restrinja a permissão do `.env` e crie o ambiente virtual Python:
+### 5. Criar o Comando `atualizar-painel`
 
 ```bash
-chmod 600 /var/www/painel-escola/.env
-
-python3 -m venv venv
-./venv/bin/pip install --upgrade pip
-./venv/bin/pip install -r requirements.txt
-```
-
-Faça um teste rápido manual (`Ctrl+C` para sair após ver `Application startup complete.`):
-
-```bash
-./venv/bin/python backend/main.py
+printf '#!/usr/bin/env bash\nset -euo pipefail\nAPP_DIR="/var/www/painel-escola"\ncd "$APP_DIR"\ngit config --global --add safe.directory "$APP_DIR"\ngit fetch origin main\ngit reset --hard origin/main\n"$APP_DIR/venv/bin/pip" install -q -r "$APP_DIR/requirements.txt"\nchown -R www-data:www-data "$APP_DIR"\nchmod 600 "$APP_DIR/.env"\nsystemctl restart painel-escolar\nsleep 2\nsystemctl --no-pager -l status painel-escolar | head -n 12\n' > /usr/local/bin/atualizar-painel && chmod +x /usr/local/bin/atualizar-painel
 ```
 
 ---
 
-## 5. Criar Serviço `systemd` (`painel-escolar.service`)
-
-Ajuste o dono dos arquivos para `www-data` e registre o serviço com reinício automático:
+## Validação e Diagnóstico
 
 ```bash
-chown -R www-data:www-data /var/www/painel-escola
-chmod 600 /var/www/painel-escola/.env
+# Status do serviço
+systemctl --no-pager status painel-escolar
 
-cat <<'EOF' > /etc/systemd/system/painel-escolar.service
-[Unit]
-Description=Painel Escolar 2.0 (SENAI-SP)
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=/var/www/painel-escola
-Environment=PYTHONUNBUFFERED=1
-ExecStart=/var/www/painel-escola/venv/bin/python /var/www/painel-escola/backend/main.py
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-systemctl daemon-reload
-systemctl enable --now painel-escolar
-systemctl status painel-escolar
-```
-
----
-
-## 6. Criar Script de Atualização em 1 Comando (`atualizar-painel`)
-
-No container `103`, crie o comando `/usr/local/bin/atualizar-painel`:
-
-```bash
-cat <<'EOF' > /usr/local/bin/atualizar-painel
-#!/usr/bin/env bash
-set -euo pipefail
-
-APP_DIR="/var/www/painel-escola"
-cd "$APP_DIR"
-
-echo ">>> Baixando atualizações do GitHub..."
-git config --global --add safe.directory "$APP_DIR"
-git fetch origin main
-git reset --hard origin/main
-
-echo ">>> Verificando dependências Python..."
-"$APP_DIR/venv/bin/pip" install -q -r "$APP_DIR/requirements.txt"
-
-echo ">>> Ajustando permissões..."
-chown -R www-data:www-data "$APP_DIR"
-chmod 600 "$APP_DIR/.env"
-
-echo ">>> Reiniciando serviço painel-escolar..."
-systemctl restart painel-escolar
-sleep 2
-systemctl --no-pager -l status painel-escolar | head -n 15
-
-echo ">>> Concluído!"
-EOF
-
-chmod +x /usr/local/bin/atualizar-painel
-```
-
-### Fluxo do dia a dia para atualizar o painel
-
-1. **No Windows (PowerShell):**
-   ```powershell
-   git add .
-   git commit -m "fix: ajuste no layout do painel"
-   git push
-   ```
-2. **No container `103` (`root@painel-senai`):**
-   ```bash
-   atualizar-painel
-   ```
-
----
-
-## 7. Validação e Rollback
-
-### Validar no terminal do container `103`
-
-```bash
-curl -I http://localhost:3001/
-curl -s http://localhost:3001/api/get-avisos | head -c 300; echo
-curl -s http://localhost:3001/api/hora-brasilia; echo
-curl -s -o /dev/null -w "SSRF status: %{http_code}\n" "http://localhost:3001/api/rss?url=http://127.0.0.1:3001/api/get-avisos"
+# Logs recentes / em tempo real
+journalctl -u painel-escolar -n 25 --no-pager
 journalctl -u painel-escolar -f
+
+# Testar endpoints localmente na porta 80
+curl -s http://127.0.0.1:80/api/get-avisos | head -c 250; echo
+curl -s http://127.0.0.1:80/api/hora-brasilia; echo
+
+# Testar proteção anti-SSRF (deve retornar 403)
+curl -s -o /dev/null -w "SSRF status: %{http_code}\n" "http://127.0.0.1:80/api/rss?url=http://127.0.0.1/api/get-avisos"
 ```
 
-### Rollback instantâneo via Git (se alguma atualização quebrar)
+---
+
+## Rollback via Git
+
+Caso alguma atualização apresente problema na Android TV:
 
 ```bash
 cd /var/www/painel-escola
 git log --oneline -n 5
 git reset --hard <HASH_DO_COMMIT_ANTERIOR>
 chown -R www-data:www-data /var/www/painel-escola
+chmod 600 /var/www/painel-escola/.env
 systemctl restart painel-escolar
-```
-
-### Voltar para o backup antigo em Node.js (emergência)
-
-```bash
-systemctl disable --now painel-escolar
-mv /var/www/painel-escola /var/www/painel-escola-python
-mv /var/www/painel-escola-backup-YYYYMMDD /var/www/painel-escola
-# Suba novamente o serviço Node.js anterior (pm2 ou systemd)
 ```
