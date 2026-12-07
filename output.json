@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "id": "c8a4f9a0-7227-4bb8-b03a-795fdf084360",
+      "tipo": "cardapio",
+      "icone": "🍽️",
+      "titulo": "Segunda-feira",
+      "mensagem": "MANHÃ: Suco de morango, Pão de leite com queijo prato, Maçã | ALMOÇO: Arroz, feijão, coxinha da asa assada, abobrinha recheada com PTS clara, creme de milho, salada de alface + topping de salada (semente de abóbora e gergelim), melão | TARDE: 1° ao 5° ano e Robótica: Leite com café, biscoito de polvilho, melancia - 6°s anos: Leite com café, Biscoito de polvilho + bolo formigueiro, melancia",
+      "cor": "#06D6A0",
+      "ativo": true,
+      "ordem": 2,
+      "created_at": "2026-03-25T14:03:07.524931+00:00",
+      "updated_at": "2026-08-03T10:16:33.871262+00:00"
+    },
+    {
+      "id": "9eda1da1-1c3e-43d8-8bfb-b3a28b026d74",
+      "tipo": "cardapio",
+      "icone": "🍽️",
+      "titulo": "Terça-feira",
+      "mensagem": "MANHÃ: Leite com polpa de coco, Pão de mandioquinha com peito de peru, mamão | ALMOÇO: Arroz branco, Arroz integral, feijão, Picadinho de carne com batata doce, Quibe de lentilha, Salada de alface + topping de salada (semente de abóbora e gergelim) e Beijinho no copinho | TARDE: 1° ao 5° ano, SENAI e Robótica: Suco de pêssego, Crepioca com queijo branco e tomate, Banana - 6°s anos: Suco de pêssego, Pão de mandioquinha com peito de peru, Banana",
+      "cor": "#06D6A0",
+      "ativo": true,
+      "ordem": 3,
+      "created_at": "2026-03-25T14:03:07.524931+00:00",
+      "updated_at": "2026-08-03T10:19:51.051886+00:00"
+    },
+    {
+      "id": "fc6960b3-02b3-4da8-8692-8fee90b17b5d",
+      "tipo": "cardapio",
+      "icone": "🍽️",
+      "titulo": "Quarta-feira",
+      "mensagem": "MANHÃ: Suco de abacaxi com casca e hortelã, Pão francês com pernil desfiado, Laranja | ALMOÇO: Arroz , Feijão, Frango crocante, Hambúrguer de feijão fradinho ao molho, Macarrão espaguete ao molho de tomate enriquecido, Salada de beterraba cozida + topping de salada (semente de abóbora e gergelim), melão  | TARDE: 6° ano: Suco de abacaxi com casca e hortelã, Pão francês com pernil desfiado, laranja - SENAI/Robótica: Leite com café, pão de francês c/ requeijão aquecido, Banana",
+      "cor": "#06D6A0",
+      "ativo": true,
+      "ordem": 4,
+      "created_at": "2026-03-25T14:03:07.524931+00:00",
+      "updated_at": "2026-08-03T10:22:18.300521+00:00"
+    },
+    {
+      "id": "f37972e5-72d9-4621-a060-d08f1758d007",
+      "tipo": "cardapio",
+      "icone": "🍽️",
+      "titulo": "Quinta-feira",
+      "mensagem": "MANHÃ: Iogurte de morango, Bolo de cenoura, Melancia | ALMOÇO: Arroz, Feijoadinha, Feijoadinha vegetal, Farinha de mandioca, Couve refogada, Laranja | TARDE: Suco de goiaba, Pizza no pão de forma (queijo muçarela, tomate e orégano), Tangerina\n",
+      "cor": "#06D6A0",
+      "ativo": true,
+      "ordem": 5,
+      "created_at": "2026-03-25T14:03:07.524931+00:00",
+      "updated_at": "2026-08-03T10:23:57.468316+00:00"
+    },
+    {
+      "id": "0e28ca61-b55c-460d-b244-91f4773ccebb",
+      "tipo": "cardapio",
+      "icone": "🍽️",
+      "titulo": "Sexta-feira",
+      "mensagem": "MANHÃ: Suco de limão, Esfiha de queijo, Banana | ALMOÇO: Arroz, Feijão, Escondidinho de carne moída, Ervilha com legumes, Salada de repolho roxo, repolho verde, maçã, cenoura ralada e molho de iogurte + topping de salada, maçã | TARDE: Leite com chocolate, Pão francês com manteiga aqueicido, melão",
+      "cor": "#06D6A0",
+      "ativo": true,
+      "ordem": 6,
+      "created_at": "2026-03-25T14:03:07.524931+00:00",
+      "updated_at": "2026-08-03T10:26:09.770369+00:00"
+    }
+  ]
+}

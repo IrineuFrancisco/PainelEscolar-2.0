@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Escolar 2.0 — SENAI-SP</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+
+<body>
+  <div id="root">
+    <div class="app">
+      <!-- Faixa Institucional Superior (estilo portal SENAI-SP) -->
+      <div class="top-strip">
+        <div class="top-strip-left">
+          <span class="top-strip-dot"></span>
+          <strong class="top-strip-brand">SENAI-SP</strong>
+          <span class="top-strip-sep">|</span>
+          <span class="top-strip-sub">SERVIÇO NACIONAL DE APRENDIZAGEM INDUSTRIAL</span>
+        </div>
+        <div class="top-strip-right">
+          <span class="top-strip-pill">● PAINEL DIGITAL v3.0</span>
+        </div>
+      </div>
+
+      <!-- Cabeçalho Principal Branco -->
+      <header class="header">
+        <div class="header-logo-area">
+          <img src="SENAI_Logo.png" alt="SENAI" class="header-logo" onerror="this.style.display='none'">
+          <div class="header-divider"></div>
+          <div class="header-titles">
+            <h1>Painel de Gestão Escolar <span class="header-accent">· SENAI-SP</span></h1>
+            <p>Avisos Institucionais · Horários · Radar de Inovação</p>
+          </div>
+        </div>
+        <div class="header-clock">
+          <div class="clock-time" id="clock-time">00:00</div>
+          <div class="clock-date" id="clock-date">Carregando...</div>
+        </div>
+      </header>
+
+      <div id="alerta-sonoro" class="aviso-audio"></div>
+
+      <!-- Conteúdo Principal -->
+      <main class="main">
+        <aside class="col-horarios">
+          <div class="horarios-wrap">
+            <div class="proximo-box">
+              <div class="proximo-label">Próximo evento</div>
+              <div class="proximo-row">
+                <span class="proximo-icone" id="proximo-icone">⏰</span>
+                <div>
+                  <div class="proximo-hora" id="proximo-hora">--:--</div>
+                  <div class="proximo-nome" id="proximo-nome">---</div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-card-title">Horários do Dia</div>
+              <div class="timeline" id="timeline-container">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="col-noticias">
+          <div class="noticias-wrap">
+            <div class="noticias-header">
+              <div class="noticias-header-left">
+                <span class="noticias-bar-accent"></span>
+                <span class="noticias-header-title">Radar de Inovação &amp; Avisos</span>
+                <span class="noticias-powered">Tempo Real</span>
+              </div>
+              <div class="feed-tabs" id="feed-tabs">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+
+            <div class="noticias-loading" id="noticias-loading" style="display: none;">
+              <div class="spinner"></div>
+              Sincronizando com as principais fontes…
+            </div>
+
+            <div class="noticias-erro" id="noticias-erro" style="display: none;">
+              <span>⚠️</span>
+              <span id="noticias-erro-msg">Erro</span>
+            </div>
+
+            <div class="noticias-corpo" id="noticias-corpo" style="display: none;">
+              <div class="destaque-col">
+                <div class="card-destaque" id="card-destaque">
+                  <div class="card-destaque-media" id="destaque-media-container"></div>
+                  <div class="card-destaque-overlay" id="destaque-overlay"></div>
+                  <div class="card-destaque-top">
+                    <span class="card-fonte-badge" id="destaque-badge"></span>
+                    <span class="card-tempo" id="destaque-tempo"></span>
+                  </div>
+                  <div id="destaque-aviso-icone-wrap" style="display: none;">
+                    <div class="aviso-icone-wrap"><span class="aviso-icone" id="destaque-aviso-icone">📢</span></div>
+                  </div>
+                  <h2 class="card-titulo" id="destaque-titulo"></h2>
+                  <div class="card-desc" id="destaque-desc"></div>
+                </div>
+                <div class="destaque-dots" id="destaque-dots">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 SENAI-SP</span>
+        <span class="footer-diamond">◆</span>
+        <span>Serviço Nacional de Aprendizagem Industrial</span>
+        <span class="footer-diamond">◆</span>
+        <span>Painel Digital v3.0</span>
+      </footer>
+
+      <audio id="audio-player" preload="auto"></audio>
+    </div>
+  </div>
+  <script src="script.js?v=8"></script>
+</body>
+
+</html>
