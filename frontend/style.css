@@ -1,4 +1,4 @@
-/* Tema Escuro Institucional SENAI-SP — Alto Contraste para TV / Android TV */
+/* Tema Escuro Institucional SENAI-SP — 100% Compatível com Android TV (sem flex gap / inset) */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -6,25 +6,25 @@
 }
 
 :root {
-  --bg:           #0B0F17;
-  --surface:      #131924;
-  --surface-alt:  #0F141E;
-  --surface-card: #182030;
-  --dark:         #070A10;
-  --border:       #232D40;
-  --border2:      #334155;
-  --accent:       #E30613;
-  --accent-bright:#FF3B47;
-  --accent-soft:  rgba(227, 6, 19, 0.16);
-  --text:         #F8FAFC;
-  --text-dim:     #CBD5E1;
-  --text-muted:   #94A3B8;
-  --green:        #10B981;
-  --yellow:       #F59E0B;
+  --bg:            #0B0F17;
+  --surface:       #131924;
+  --surface-alt:   #0F141E;
+  --surface-card:  #182030;
+  --dark:          #070A10;
+  --border:        #232D40;
+  --border2:       #334155;
+  --accent:        #E30613;
+  --accent-bright: #FF3B47;
+  --accent-soft:   rgba(227, 6, 19, 0.16);
+  --text:          #F8FAFC;
+  --text-dim:      #CBD5E1;
+  --text-muted:    #94A3B8;
+  --green:         #10B981;
+  --yellow:        #F59E0B;
 
-  --font-display: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  --font-body:    'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono:    'Consolas', 'Roboto Mono', monospace;
+  --font-display: 'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Roboto Mono', 'Consolas', monospace;
 
   --r-sm: 6px;
   --r-md: 10px;
@@ -77,22 +77,21 @@ button {
 /* ── TOP INSTITUTIONAL STRIP ───────────────────────────────────────────────── */
 .top-strip {
   flex-shrink: 0;
-  height: 32px;
+  height: 26px;
   background: var(--dark);
   color: #E2E8F0;
   border-bottom: 1px solid #1A2232;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
-  font-size: 11px;
+  padding: 0 18px;
+  font-size: 10px;
   letter-spacing: 0.06em;
 }
 
 .top-strip-left {
   display: flex;
   align-items: center;
-  gap: 8px;
 }
 
 .top-strip-dot {
@@ -101,15 +100,18 @@ button {
   background: var(--accent);
   border-radius: 2px;
   display: inline-block;
+  margin-right: 8px;
 }
 
 .top-strip-brand {
   color: #FFFFFF;
   font-weight: 800;
+  margin-right: 8px;
 }
 
 .top-strip-sep {
   color: rgba(255, 255, 255, 0.25);
+  margin-right: 8px;
 }
 
 .top-strip-sub {
@@ -120,16 +122,15 @@ button {
 .top-strip-right {
   display: flex;
   align-items: center;
-  gap: 8px;
 }
 
 .top-strip-pill {
   background: rgba(16, 185, 129, 0.14);
   color: #34D399;
   border: 1px solid rgba(52, 211, 153, 0.3);
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -142,8 +143,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
-  height: 84px;
+  padding: 0 18px;
+  height: 68px;
   background: repeating-linear-gradient(
     -45deg,
     #131924,
@@ -157,28 +158,31 @@ button {
 .header-logo-area {
   display: flex;
   align-items: center;
-  gap: 16px;
 }
 
 .header-logo {
-  height: 46px;
+  height: 38px;
+  width: auto;
   object-fit: contain;
+  display: block;
+  margin-right: 16px;
 }
 
 .header-divider {
   width: 1px;
-  height: 36px;
+  height: 32px;
   background: var(--border2);
+  margin-right: 16px;
 }
 
 .header-titles h1 {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--text);
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .header-accent {
@@ -186,9 +190,9 @@ button {
 }
 
 .header-titles p {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .header-clock {
@@ -200,7 +204,7 @@ button {
 
 .clock-time {
   font-family: var(--font-display);
-  font-size: 48px;
+  font-size: 38px;
   font-weight: 900;
   color: #FFFFFF;
   line-height: 1;
@@ -209,7 +213,7 @@ button {
 }
 
 .clock-date {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-dim);
   text-transform: capitalize;
@@ -222,18 +226,17 @@ button {
   z-index: 5;
   flex: 1;
   display: flex;
-  gap: 16px;
-  padding: 16px 24px;
+  padding: 12px 16px;
   overflow: hidden;
   min-height: 0;
 }
 
 .col-horarios {
-  flex: 0 0 265px;
-  max-width: 280px;
-  min-width: 220px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  flex: 0 0 235px;
+  max-width: 250px;
+  min-width: 210px;
+  margin-right: 14px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -246,54 +249,56 @@ button {
   min-width: 0;
 }
 
-/* ── HORARIOS ──────────────────────────────────────────────────────────────── */
+/* ── HORARIOS (compacto para caber os 5 horários em TVs 720p sem corte) ────── */
 .horarios-wrap {
   display: flex;
   flex-direction: column;
-  gap: 14px;
   height: 100%;
+  min-height: 0;
 }
 
 .proximo-box {
+  flex-shrink: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 4px solid var(--accent);
   border-radius: var(--r-lg);
-  padding: 16px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
   box-shadow: var(--shadow-sm);
 }
 
 .proximo-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--accent-bright);
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .proximo-row {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 .proximo-icone {
-  font-size: 28px;
-  width: 46px;
-  height: 46px;
+  font-size: 22px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--r-md);
   background: var(--accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-right: 10px;
 }
 
 .proximo-hora {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 900;
   color: #FFFFFF;
   line-height: 1;
@@ -301,20 +306,21 @@ button {
 }
 
 .proximo-nome {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-dim);
-  line-height: 1.25;
+  line-height: 1.2;
   margin-top: 2px;
 }
 
 .timeline-card {
   flex: 1;
+  min-height: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 4px solid var(--border2);
   border-radius: var(--r-lg);
-  padding: 16px;
+  padding: 10px 12px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
@@ -322,36 +328,38 @@ button {
 }
 
 .timeline-card-title {
-  font-size: 11px;
+  flex-shrink: 0;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 14px;
-  padding-bottom: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
 }
 
 .timeline {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: space-between;
   position: relative;
 }
 
 .timeline-item {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 8px 8px 10px;
+  align-items: center;
+  padding: 5px 8px;
+  margin-bottom: 2px;
   position: relative;
-  border-radius: var(--r-md);
-  transition: background 0.2s;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
 }
 
 .timeline-item.proximo {
   background: var(--accent-soft);
-  border: 1px solid rgba(227, 6, 19, 0.35);
+  border-color: rgba(227, 6, 19, 0.4);
 }
 
 .timeline-line-wrap {
@@ -360,7 +368,7 @@ button {
   align-items: center;
   flex-shrink: 0;
   width: 14px;
-  padding-top: 5px;
+  margin-right: 10px;
 }
 
 .timeline-dot {
@@ -384,11 +392,7 @@ button {
 }
 
 .timeline-connector {
-  width: 2px;
-  flex: 1;
-  min-height: 22px;
-  background: var(--border);
-  margin: 3px 0;
+  display: none;
 }
 
 .timeline-info {
@@ -398,9 +402,10 @@ button {
 
 .timeline-hora {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-dim);
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
@@ -414,9 +419,9 @@ button {
 }
 
 .timeline-nome {
-  font-size: 15px;
+  font-size: 13px;
   color: var(--text-muted);
-  margin-top: 1px;
+  line-height: 1.2;
 }
 
 .timeline-item.proximo .timeline-nome {
@@ -425,10 +430,10 @@ button {
 }
 
 .timeline-check {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--green);
-  margin-top: 3px;
+  margin-left: 6px;
   flex-shrink: 0;
 }
 
@@ -449,70 +454,78 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
-  height: 52px;
+  padding: 0 16px;
+  height: 46px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  gap: 12px;
 }
 
 .noticias-header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  min-width: 0;
+  margin-right: 10px;
 }
 
 .noticias-bar-accent {
   width: 4px;
-  height: 18px;
+  height: 16px;
   background: var(--accent);
   border-radius: 2px;
   display: inline-block;
+  flex-shrink: 0;
+  margin-right: 10px;
 }
 
 .noticias-header-title {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .noticias-powered {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   color: var(--text-muted);
   background: var(--bg);
-  padding: 3px 8px;
+  padding: 2px 7px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .noticias-powered { display: none; }
 }
 
 .feed-tabs {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 100%;
+  flex-shrink: 0;
 }
 
 .feed-tab {
-  padding: 6px 14px;
+  padding: 5px 11px;
+  margin-left: 6px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--surface-alt);
   color: var(--text-dim);
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.feed-tab:hover {
-  border-color: var(--border2);
-  color: #FFFFFF;
+.feed-tab:first-child {
+  margin-left: 0;
 }
 
 .feed-tab.ativo {
@@ -528,11 +541,10 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   color: var(--text-muted);
   font-size: 14px;
   text-align: center;
-  padding: 24px;
+  padding: 20px;
 }
 
 .noticias-erro {
@@ -547,6 +559,7 @@ button {
   border: 3px solid var(--border);
   border-top-color: var(--accent);
   animation: spin 0.7s linear infinite;
+  margin-bottom: 10px;
 }
 
 /* Área principal do destaque ocupa 100% da largura */
@@ -563,8 +576,7 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 16px 20px 12px;
-  gap: 12px;
+  padding: 12px 16px 10px;
   overflow: hidden;
   min-height: 0;
 }
@@ -578,7 +590,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 28px 34px;
+  padding: 22px 26px;
   overflow: hidden;
   position: relative;
   min-height: 0;
@@ -588,8 +600,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   position: relative;
   z-index: 4;
 }
@@ -599,45 +610,48 @@ button {
   color: #FFFFFF;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: var(--r-sm);
 }
 
 .card-tempo {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-dim);
-  background: rgba(11, 15, 23, 0.78);
+  background: rgba(11, 15, 23, 0.8);
   border: 1px solid var(--border);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--r-sm);
+  margin-left: 8px;
 }
 
 .card-titulo {
   font-family: var(--font-display);
-  font-size: clamp(24px, 3.2vh, 36px);
+  font-size: 24px;
+  font-size: clamp(20px, 3vh, 34px);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.2;
   color: #FFFFFF;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   animation: fadeUp 0.35s ease both;
   position: relative;
   z-index: 4;
 }
 
 .card-desc {
-  font-size: clamp(16px, 2.2vh, 22px);
+  font-size: 15px;
+  font-size: clamp(14px, 2vh, 20px);
   color: #E2E8F0;
-  line-height: 1.55;
+  line-height: 1.45;
   margin: 0;
   animation: fadeUp 0.35s 0.05s ease both;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   position: relative;
@@ -649,13 +663,13 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 2px 0;
+  padding-top: 10px;
 }
 
 .destaque-dot {
   width: 8px;
   height: 8px;
+  margin: 0 4px;
   border-radius: 4px;
   border: none;
   background: var(--border2);
@@ -666,7 +680,7 @@ button {
 
 .destaque-dot.ativo {
   background: var(--accent);
-  width: 28px;
+  width: 26px;
 }
 
 /* ── MODO AVISO / CARDÁPIO (ESCURO DE ALTO CONTRASTE PARA TV) ──────────────── */
@@ -674,7 +688,7 @@ button {
   background: linear-gradient(160deg, #1A2336 0%, #121826 100%);
   border: 1px solid var(--border2);
   border-top: 6px solid var(--aviso-cor, var(--accent));
-  padding: clamp(26px, 4vh, 44px);
+  padding: 24px 30px;
   justify-content: flex-start;
   align-items: flex-start;
   text-align: left;
@@ -682,39 +696,41 @@ button {
 
 .card-destaque.aviso-mode .card-destaque-top {
   position: absolute;
-  top: 24px;
-  right: 28px;
+  top: 20px;
+  right: 24px;
   left: auto;
   margin: 0;
 }
 
 .aviso-icone-wrap {
   background: rgba(255, 255, 255, 0.07);
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .card-destaque.aviso-mode .aviso-icone {
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1;
 }
 
 .card-destaque.aviso-mode .card-titulo {
-  font-size: clamp(26px, 4vh, 38px);
+  font-size: 28px;
+  font-size: clamp(22px, 3.6vh, 36px);
   font-weight: 900;
   color: #FFFFFF;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .card-destaque.aviso-mode .card-desc {
-  font-size: clamp(20px, 4.2vh, 38px);
-  line-height: 1.5;
+  font-size: 22px;
+  font-size: clamp(18px, 3.6vh, 34px);
+  line-height: 1.45;
   color: #F8FAFC;
   font-weight: 600;
   -webkit-line-clamp: unset;
@@ -732,15 +748,18 @@ button {
   font-weight: 900;
   font-size: 0.72em;
   letter-spacing: 0.08em;
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: var(--r-sm);
 }
 
-/* ── MÍDIA EM DESTAQUE (SÓ EXIBE QUANDO .has-media ESTÁ ATIVA) ─────────────── */
+/* ── MÍDIA EM DESTAQUE (top/right/bottom/left no lugar de inset: 0) ────────── */
 .card-destaque-media {
   display: none;
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
@@ -756,7 +775,10 @@ button {
 
 .card-destaque-overlay {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2;
   pointer-events: none;
   opacity: 0;
@@ -764,7 +786,7 @@ button {
   background: linear-gradient(
     to top,
     rgba(7, 10, 16, 0.96) 0%,
-    rgba(7, 10, 16, 0.76) 38%,
+    rgba(7, 10, 16, 0.80) 40%,
     rgba(7, 10, 16, 0.18) 75%,
     transparent 100%
   );
@@ -772,7 +794,7 @@ button {
 
 .card-destaque.has-media {
   justify-content: flex-end !important;
-  padding: 28px 34px !important;
+  padding: 20px 26px !important;
   background: #090D14 !important;
   border-color: var(--border);
 }
@@ -787,17 +809,18 @@ button {
 
 .card-destaque.has-media .card-titulo {
   color: #FFFFFF;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .card-destaque.has-media .card-desc {
   color: #F1F5F9;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
 
 .card-destaque.has-media .card-destaque-top {
   position: absolute;
-  top: 18px;
-  right: 20px;
+  top: 14px;
+  right: 16px;
   left: auto;
   z-index: 4;
   margin: 0;
@@ -805,8 +828,8 @@ button {
 
 .card-destaque.has-media #destaque-aviso-icone-wrap {
   position: absolute;
-  top: 18px;
-  left: 20px;
+  top: 14px;
+  left: 16px;
   z-index: 4;
 }
 
@@ -834,14 +857,13 @@ button {
   position: relative;
   z-index: 30;
   flex-shrink: 0;
-  height: 36px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   background: var(--dark);
   border-top: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--text-muted);
   letter-spacing: 0.05em;
@@ -850,12 +872,13 @@ button {
 .footer-diamond {
   color: var(--accent);
   font-size: 7px;
+  margin: 0 10px;
 }
 
 /* ── ALERTA AUDIO ──────────────────────────────────────────────────────────── */
 .aviso-audio {
   position: fixed;
-  bottom: 52px;
+  bottom: 42px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--accent);
